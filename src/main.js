@@ -188,3 +188,6 @@ function updateAnchor(info){
 }
 $('anchor-mode').addEventListener('change',()=>world?.setSelectedHandle($('anchor-mode').value));
 mode();calculate();checkXR();
+
+// NEXA_BOOT_READY
+if(world){requestAnimationFrame(()=>requestAnimationFrame(()=>{document.body.classList.add('nexa-ready');document.getElementById('nexa-boot').hidden=true;}));}else{window.nexaBootFail?.();}

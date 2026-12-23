@@ -5,8 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101727">
 <title>NEXA · Numerical Exploration and eXtended-reality Assistant</title>
-</head>
+<!-- NEXA_BOOT -->
+<style>
+#nexa-boot{position:fixed;inset:0;z-index:99999;background:#101727;color:#edf6ff;display:grid;place-items:center;font:16px system-ui,sans-serif;text-align:center;padding:24px}#nexa-boot[hidden]{display:none}#nexa-boot h1{letter-spacing:.24em;font-size:42px;margin:0 0 12px}#nexa-boot p{color:#a9bdd2}#nexa-boot progress{width:min(280px,75vw);accent-color:#64ded1}#nexa-boot a{color:#64ded1}body:not(.nexa-ready) #app{visibility:hidden}
+</style></head>
 <body>
+<div id="nexa-boot" role="status"><div><h1>NEXA</h1><p>Numerical Exploration and eXtended-reality Assistant</p><progress aria-label="Memuat ruang virtual"></progress><p id="nexa-boot-status">Menyiapkan ruang virtual 3D…</p><a href="" onclick="location.reload();return false">Muat ulang</a></div></div>
+<script>
+window.nexaBootFail=function(){document.getElementById('nexa-boot-status').textContent='Ruang virtual belum berhasil dimuat. Coba muat ulang atau periksa koneksi dan dukungan WebGL.';};
+window.addEventListener('error',function(e){if(!document.body.classList.contains('nexa-ready'))window.nexaBootFail();},true);
+window.addEventListener('unhandledrejection',function(){if(!document.body.classList.contains('nexa-ready'))window.nexaBootFail();});
+setTimeout(function(){if(!document.body.classList.contains('nexa-ready'))window.nexaBootFail();},30000);
+</script>
 <div id="app">
   <header class="top">
     <div class="brand"><div class="mark" aria-hidden="true">N</div><div><b>NEXA</b><small>Numerical Exploration and eXtended-reality Assistant</small></div></div>
