@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseExpression, derivative, solve } from '../math.js';
+import { parseExpression, derivative, solve } from '../src/math.js';
 test('parses arithmetic, powers, implicit products and functions', () => {
   assert.equal(parseExpression('2x + (x-1)(x+1)')(3), 14);
   assert.equal(parseExpression('-x^2')(3), -9);

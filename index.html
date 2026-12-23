@@ -1,98 +1,96 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111c36">
-  <meta name="description" content="Eksplorasi interaktif metode pencarian akar numerik bersama NEXA.">
-  <title>NEXA · Numerical Exploration</title>
-  <link rel="stylesheet" href="/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101727">
+<title>NEXA · Numerical Exploration and eXtended-reality Assistant</title>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brandmark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M8 29V11l24 18V11" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="29" r="3" fill="#6ef0db"/><circle cx="32" cy="11" r="3" fill="#6ef0db"/></svg></div>
-      <div><strong>NEXA</strong><span>Numerical Exploration</span></div>
-    </div>
-    <div class="header-tag"><span class="live-dot"></span> Virtual learning workspace</div>
+<div id="app">
+  <header class="top">
+    <div class="brand"><div class="mark" aria-hidden="true">N</div><div><b>NEXA</b><small>Numerical Exploration and eXtended-reality Assistant</small></div></div>
+    <div class="top-actions"><span id="device-status" class="pill">Memilih perangkat</span><button id="change-device">Perangkat</button></div>
   </header>
-  <main class="shell">
-    <section class="intro">
-      <div class="eyebrow"><span class="eyebrow-line"></span> MODUL 01 <span class="sep">/</span> PENCARIAN AKAR</div>
-      <h1>Eksplorasi pencarian akar</h1>
-      <p>Ubah fungsi, jalankan iterasi, dan amati bagaimana setiap metode mendekati akar persamaan.</p>
-    </section>
-    <div class="workspace">
-      <aside class="panel controls">
-        <div class="panel-heading"><span class="number">01</span><h2>Konfigurasi</h2></div>
-        <form id="config">
-          <label for="expression">Fungsi f(x)</label>
-          <input id="expression" class="equation" value="x^3 - x - 2" maxlength="240" spellcheck="false" autocomplete="off" required>
-          <div class="hint">Gunakan x, ^, sin(x), cos(x), exp(x), ln(x), sqrt(x). Contoh 2x - 1.</div>
-          <label for="example">Contoh fungsi</label>
-          <select id="example">
-            <option value="">Pilih contoh…</option>
-            <option value="x^3 - x - 2">Kubik · x³ − x − 2</option>
-            <option value="x^2 - 2">Kuadrat · x² − 2</option>
-            <option value="cos(x) - x">Transendental · cos(x) − x</option>
-            <option value="exp(x) - 3">Eksponensial · exp(x) − 3</option>
-          </select>
-          <div class="divider"></div>
-          <fieldset>
-            <legend>Metode numerik</legend>
-            <div class="methods">
-              <label class="method"><input type="radio" name="method" value="bisect" checked><span>Biseksi</span></label>
-              <label class="method"><input type="radio" name="method" value="regula"><span>Regula Falsi</span></label>
-              <label class="method"><input type="radio" name="method" value="newton"><span>Newton–Raphson</span></label>
-            </div>
-          </fieldset>
-          <div id="bracket-fields" class="field-row">
-            <div><label for="a">Batas a</label><input id="a" type="number" step="any" value="1"></div>
-            <div><label for="b">Batas b</label><input id="b" type="number" step="any" value="2"></div>
-          </div>
-          <div id="newton-fields" hidden><label for="x0">Tebakan awal x₀</label><input id="x0" type="number" step="any" value="1.5"></div>
-          <div id="method-hint" class="hint method-hint"></div>
-          <div class="field-row">
-            <div><label for="tol">Toleransi |f(x)|</label><input id="tol" type="number" step="any" value="0.000001" min="0" required></div>
-            <div><label for="max">Maks. iterasi</label><input id="max" type="number" step="1" min="1" max="500" value="60" required></div>
-          </div>
-          <button class="primary" type="submit">Terapkan &amp; hitung <span aria-hidden="true">→</span></button>
-          <div id="error" role="alert" hidden></div>
-        </form>
-      </aside>
-      <section class="visual-column">
-        <div class="panel graph-panel">
-          <div class="graph-heading">
-            <div class="panel-heading"><span class="number">02</span><h2>Visualisasi iterasi</h2></div>
-            <span id="status" class="status">Siap</span>
-          </div>
-          <div class="graph-wrap"><svg id="graph" viewBox="0 0 800 390" role="img" aria-label="Grafik fungsi dan konstruksi metode pencarian akar"></svg></div>
-          <div class="legend"><span><i class="swatch curve"></i> f(x)</span><span><i class="swatch construct"></i> Konstruksi metode</span><span><i class="swatch point"></i> Estimasi akar</span></div>
-          <div class="transport">
-            <button id="reset" type="button" title="Kembali ke awal">↺ <span>Awal</span></button>
-            <button id="prev" type="button" title="Iterasi sebelumnya" aria-label="Iterasi sebelumnya">←</button>
-            <button id="play" type="button" class="play">▶ Putar</button>
-            <button id="next" type="button" title="Iterasi berikutnya" aria-label="Iterasi berikutnya">→</button>
-            <span id="step" class="step" aria-live="polite"></span>
-          </div>
-        </div>
-        <div class="metrics">
-          <div class="metric"><span>Estimasi akar</span><strong id="metric-x">—</strong></div>
-          <div class="metric"><span>Residual |f(x)|</span><strong id="metric-r">—</strong></div>
-          <div class="metric"><span>Perubahan |Δx|</span><strong id="metric-d">—</strong></div>
-        </div>
-      </section>
-    </div>
-    <section class="panel trace">
-      <div class="graph-heading"><div class="panel-heading"><span class="number">03</span><h2>Jejak perhitungan</h2></div><span class="muted" id="trace-count"></span></div>
-      <div class="guide">
-        <div class="guide-icon" aria-hidden="true">N</div>
-        <div><strong>NEXA · Pemandu virtual</strong><p id="explanation" class="explanation" aria-live="polite"></p></div>
+  <main id="layout">
+    <section id="view" aria-label="Ruang virtual 3D">
+      <div id="canvas-host"></div>
+      <div class="view-heading"><span class="eyebrow">NEXA HOLOGRAPHIC SPACE <i></i> MODUL 01</span><h1>Pencarian akar</h1><p>Tiga hologram · kurva, detail akar, konvergensi</p></div>
+      <div class="reticle" aria-hidden="true"></div>
+      <div class="view-tools" role="group" aria-label="Navigasi grafik dan zoom iterasi">
+        <button id="view-overview" title="Lihat semua kurva">Kurva utuh</button>
+        <button id="view-detail" title="Dekati titik akar">Detail akar</button>
+        <button id="view-error" title="Lihat grafik galat">Kurva galat</button>
+        <span class="tool-sep" aria-hidden="true"></span>
+        <button id="zoom-out" title="Zoom out">−</button>
+        <span id="zoom-value" aria-live="polite">1×</span>
+        <button id="zoom-in" title="Zoom in">＋</button>
       </div>
-      <div class="table-scroll"><table><thead id="trace-head"></thead><tbody id="trace-body"></tbody></table></div>
+      <div id="probe" class="probe" aria-live="polite">Klik kurva untuk memilih tebakan · Seret titik a, b atau x₀</div>
+      <div id="touch-pad" aria-label="Kontrol gerak sentuh"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div>
+      <div class="view-bottom"><span id="movement-hint">Seret ruang untuk melihat · WASD bergerak · Seret titik pada kurva untuk mengubah tebakan</span><button id="home-view">Reset pandangan</button></div>
+      <div id="fatal" hidden role="alert"></div>
     </section>
-    <footer>Project NEXA <span>·</span> Numerical Exploration and eXtended-reality Assistant <span>·</span> Prototipe web interaktif</footer>
+    <aside id="dock">
+      <div class="dock-head"><div><span class="eyebrow">KONSOL</span><h2>Eksperimen</h2></div><button id="close-dock" aria-label="Tutup konsol">×</button></div>
+      <form id="config">
+        <label for="expression">Persamaan f(x) = 0</label>
+        <input id="expression" value="x^3 - x - 2" maxlength="240" spellcheck="false" required>
+        <p class="muted">Contoh x^2 - 2, cos(x) - x, exp(x) - 3.</p>
+        <label for="example">Contoh</label>
+        <select id="example"><option value="">Pilih fungsi</option><option value="x^3 - x - 2">Kubik</option><option value="x^2 - 2">Kuadrat</option><option value="cos(x) - x">Kosinus</option><option value="exp(x) - 3">Eksponensial</option></select>
+        <label for="method">Metode</label>
+        <select id="method"><option value="bisect">Biseksi</option><option value="regula">Regula Falsi</option><option value="newton">Newton–Raphson</option></select>
+        <div id="bracket" class="pair"><div><label for="a">Batas a</label><input id="a" type="number" step="any" value="1" required></div><div><label for="b">Batas b</label><input id="b" type="number" step="any" value="2" required></div></div>
+        <div id="newton" hidden><label for="x0">Tebakan awal x₀</label><input id="x0" type="number" step="any" value="1.5"></div>
+        <div class="pair"><div><label for="tol">Toleransi</label><input id="tol" type="number" step="any" value="0.000001" required></div><div><label for="max">Iterasi maks.</label><input id="max" type="number" min="1" max="500" step="1" value="60" required></div></div>
+        <button class="primary" type="submit">Hitung ulang →</button>
+        <p id="error" role="alert" hidden></p>
+      </form>
+      <div class="divider"></div>
+      <div class="eyebrow">KENDALI ITERASI</div>
+      <p class="muted">Titik biru pada hologram bisa dipindahkan. Klik kurva untuk mengatur nilai awal yang dipilih.</p>
+      <label for="anchor-mode">Titik yang diubah pada hologram</label>
+      <select id="anchor-mode"><option value="a">Batas kiri a</option><option value="b">Batas kanan b</option><option value="x0">Tebakan Newton x₀</option></select>
+      <div class="transport"><button id="reset" title="Awal">↺</button><button id="prev" title="Sebelumnya">←</button><button id="play" class="primary">▶ Putar</button><button id="next" title="Berikutnya">→</button></div>
+      <p id="step" class="muted" aria-live="polite"></p>
+      <label for="timeline">Navigasi iterasi</label>
+      <input id="timeline" type="range" min="0" max="0" value="0" step="1" aria-label="Pilih iterasi">
+      <div class="lens-bar"><button id="overview-mode">Zoom out · 1×</button><button id="detail-mode">Zoom in · akar</button></div>
+      <label class="check"><input id="autozoom" type="checkbox" checked> Zoom otomatis mengikuti iterasi</label>
+      <p id="window-info" class="muted" aria-live="polite"></p>
+      <div class="metrics"><div><span>Estimasi x</span><b id="metric-x">—</b></div><div><span>Residual |f(x)|</span><b id="metric-r">—</b></div><div><span>Δx iterasi</span><b id="metric-delta">—</b></div><div><span>Lebar interval</span><b id="metric-width">—</b></div></div>
+      <div class="guide"><b>NEXA · Pemandu virtual</b><p id="explanation" aria-live="polite"></p></div>
+      <section class="error-section" aria-labelledby="error-title">
+        <h3 id="error-title">Galat &amp; residual</h3>
+        <p class="muted">Skala logaritmik (nilai nol didekatkan untuk tampilan). Residual bukan galat akar sebenarnya.</p>
+        <svg id="error-chart" viewBox="0 0 340 170" role="img" aria-label="Kurva residual dan selisih antariterasi"></svg>
+        <div class="chart-legend"><span><i class="dot-resid"></i>|f(xₖ)|</span><span><i class="dot-step"></i>|xₖ−xₖ₋₁|</span></div>
+      </section>
+      <details><summary>Jejak perhitungan</summary><div class="table-wrap"><table><thead><tr><th>k</th><th>x</th><th>f(x)</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+    </aside>
   </main>
-  <script type="module" src="/app.js"></script>
+  <button id="open-dock" hidden>☰ Konsol</button>
+  <footer class="site-footer">
+    <span><b>Pemodelan Komputasi dan Analisis Numerik</b> · MA25-31017 · Fakultas Sains · Program Studi Matematika · Institut Teknologi Sumatera (ITERA)</span>
+    <span>Made with <span class="heart" aria-label="cinta">♥</span> by <a href="https://github.com/fauzirifky" target="_blank" rel="noopener noreferrer"><b>rifkyfauzi</b></a></span>
+  </footer>
+  <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <div class="eyebrow">PROJECT NEXA · RUANG VIRTUAL</div>
+      <h2 id="gate-title">Pilih perangkat Anda</h2>
+      <p>Masuki observatorium numerik dengan kontrol yang sesuai perangkat.</p>
+      <div class="devices">
+        <button class="device selected" data-device="pc" aria-pressed="true"><svg viewBox="0 0 64 54" aria-hidden="true"><rect x="7" y="5" width="50" height="33" rx="4"/><path d="M3 45h58l-4 4H7z"/></svg><b>PC / Laptop</b><small>Mouse &amp; WASD</small></button>
+        <button class="device" data-device="mobile" aria-pressed="false"><svg viewBox="0 0 64 54" aria-hidden="true"><rect x="19" y="3" width="26" height="48" rx="5"/><path d="M27 8h10M29 45h6"/></svg><b>Mobile / Tablet</b><small>Sentuh &amp; geser</small></button>
+        <button class="device" data-device="vr" aria-pressed="false"><svg viewBox="0 0 64 54" aria-hidden="true"><path d="M7 20c0-8 6-12 13-12h24c7 0 13 4 13 12v15c0 7-5 11-11 11H38l-6-7-6 7h-8c-6 0-11-4-11-11z"/><circle cx="21" cy="25" r="6"/><circle cx="43" cy="25" r="6"/></svg><b>Headset VR</b><small>WebXR imersif</small></button>
+      </div>
+      <div id="xr-status" class="muted">Memeriksa dukungan WebXR…</div>
+      <button id="enter" class="primary">Masuk ruang 3D →</button>
+      <p id="gate-error" role="alert" hidden></p>
+    </div>
+  </div>
+</div>
+<script type="module" src="/src/main.js"></script>
 </body>
 </html>
