@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111c36">
+  <meta name="description" content="Eksplorasi interaktif metode pencarian akar numerik bersama NEXA.">
+  <title>NEXA · Numerical Exploration</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brandmark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M8 29V11l24 18V11" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="29" r="3" fill="#6ef0db"/><circle cx="32" cy="11" r="3" fill="#6ef0db"/></svg></div>
+      <div><strong>NEXA</strong><span>Numerical Exploration</span></div>
+    </div>
+    <div class="header-tag"><span class="live-dot"></span> Virtual learning workspace</div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> MODUL 01 <span class="sep">/</span> PENCARIAN AKAR</div>
+      <h1>Eksplorasi pencarian akar</h1>
+      <p>Ubah fungsi, jalankan iterasi, dan amati bagaimana setiap metode mendekati akar persamaan.</p>
+    </section>
+    <div class="workspace">
+      <aside class="panel controls">
+        <div class="panel-heading"><span class="number">01</span><h2>Konfigurasi</h2></div>
+        <form id="config">
+          <label for="expression">Fungsi f(x)</label>
+          <input id="expression" class="equation" value="x^3 - x - 2" maxlength="240" spellcheck="false" autocomplete="off" required>
+          <div class="hint">Gunakan x, ^, sin(x), cos(x), exp(x), ln(x), sqrt(x). Contoh 2x - 1.</div>
+          <label for="example">Contoh fungsi</label>
+          <select id="example">
+            <option value="">Pilih contoh…</option>
+            <option value="x^3 - x - 2">Kubik · x³ − x − 2</option>
+            <option value="x^2 - 2">Kuadrat · x² − 2</option>
+            <option value="cos(x) - x">Transendental · cos(x) − x</option>
+            <option value="exp(x) - 3">Eksponensial · exp(x) − 3</option>
+          </select>
+          <div class="divider"></div>
+          <fieldset>
+            <legend>Metode numerik</legend>
+            <div class="methods">
+              <label class="method"><input type="radio" name="method" value="bisect" checked><span>Biseksi</span></label>
+              <label class="method"><input type="radio" name="method" value="regula"><span>Regula Falsi</span></label>
+              <label class="method"><input type="radio" name="method" value="newton"><span>Newton–Raphson</span></label>
+            </div>
+          </fieldset>
+          <div id="bracket-fields" class="field-row">
+            <div><label for="a">Batas a</label><input id="a" type="number" step="any" value="1"></div>
+            <div><label for="b">Batas b</label><input id="b" type="number" step="any" value="2"></div>
+          </div>
+          <div id="newton-fields" hidden><label for="x0">Tebakan awal x₀</label><input id="x0" type="number" step="any" value="1.5"></div>
+          <div id="method-hint" class="hint method-hint"></div>
+          <div class="field-row">
+            <div><label for="tol">Toleransi |f(x)|</label><input id="tol" type="number" step="any" value="0.000001" min="0" required></div>
+            <div><label for="max">Maks. iterasi</label><input id="max" type="number" step="1" min="1" max="500" value="60" required></div>
+          </div>
+          <button class="primary" type="submit">Terapkan &amp; hitung <span aria-hidden="true">→</span></button>
+          <div id="error" role="alert" hidden></div>
+        </form>
+      </aside>
+      <section class="visual-column">
+        <div class="panel graph-panel">
+          <div class="graph-heading">
+            <div class="panel-heading"><span class="number">02</span><h2>Visualisasi iterasi</h2></div>
+            <span id="status" class="status">Siap</span>
+          </div>
+          <div class="graph-wrap"><svg id="graph" viewBox="0 0 800 390" role="img" aria-label="Grafik fungsi dan konstruksi metode pencarian akar"></svg></div>
+          <div class="legend"><span><i class="swatch curve"></i> f(x)</span><span><i class="swatch construct"></i> Konstruksi metode</span><span><i class="swatch point"></i> Estimasi akar</span></div>
+          <div class="transport">
+            <button id="reset" type="button" title="Kembali ke awal">↺ <span>Awal</span></button>
+            <button id="prev" type="button" title="Iterasi sebelumnya" aria-label="Iterasi sebelumnya">←</button>
+            <button id="play" type="button" class="play">▶ Putar</button>
+            <button id="next" type="button" title="Iterasi berikutnya" aria-label="Iterasi berikutnya">→</button>
+            <span id="step" class="step" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><span>Estimasi akar</span><strong id="metric-x">—</strong></div>
+          <div class="metric"><span>Residual |f(x)|</span><strong id="metric-r">—</strong></div>
+          <div class="metric"><span>Perubahan |Δx|</span><strong id="metric-d">—</strong></div>
+        </div>
+      </section>
+    </div>
+    <section class="panel trace">
+      <div class="graph-heading"><div class="panel-heading"><span class="number">03</span><h2>Jejak perhitungan</h2></div><span class="muted" id="trace-count"></span></div>
+      <div class="guide">
+        <div class="guide-icon" aria-hidden="true">N</div>
+        <div><strong>NEXA · Pemandu virtual</strong><p id="explanation" class="explanation" aria-live="polite"></p></div>
+      </div>
+      <div class="table-scroll"><table><thead id="trace-head"></thead><tbody id="trace-body"></tbody></table></div>
+    </section>
+    <footer>Project NEXA <span>·</span> Numerical Exploration and eXtended-reality Assistant <span>·</span> Prototipe web interaktif</footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
